@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SD 视频生成教程</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --border: #222;
+      --text: #e4e4e4;
+      --text-dim: #888;
+      --accent: #6d9eeb;
+      --accent-dim: #3a5f8f;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: -apple-system, "PingFang SC", "Noto Sans SC", sans-serif; line-height: 1.7; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 2rem; position: sticky; top: 0; z-index: 10; }
+    nav .inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 2rem; height: 56px; }
+    nav .brand { font-weight: 700; font-size: 1rem; color: var(--text); }
+    nav a { font-size: 0.875rem; color: var(--text-dim); }
+    nav a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { max-width: 960px; margin: 4rem auto; padding: 0 2rem; }
+    .hero h1 { font-size: 2.25rem; font-weight: 700; margin-bottom: 1rem; }
+    .hero p { color: var(--text-dim); font-size: 1.1rem; max-width: 600px; }
+
+    /* Cards */
+    .cards { max-width: 960px; margin: 2rem auto 4rem; padding: 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; transition: border-color 0.2s; }
+    .card:hover { border-color: var(--accent-dim); }
+    .card h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .card p { font-size: 0.875rem; color: var(--text-dim); }
+    .card .tag { display: inline-block; font-size: 0.75rem; background: var(--accent-dim); color: #fff; padding: 2px 8px; border-radius: 4px; margin-top: 0.75rem; }
+
+    /* Content */
+    .content { max-width: 960px; margin: 0 auto 4rem; padding: 0 2rem; }
+    .content h2 { font-size: 1.25rem; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    .content h3 { font-size: 1rem; margin: 1.5rem 0 0.75rem; }
+    .content p { margin-bottom: 1rem; }
+    .content ul, .content ol { margin: 0.5rem 0 1rem 1.5rem; }
+    .content li { margin-bottom: 0.4rem; }
+    .content code { background: var(--surface); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+    .content pre { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; overflow-x: auto; margin-bottom: 1rem; }
+    .content pre code { background: none; padding: 0; }
+    .content blockquote { border-left: 3px solid var(--accent-dim); padding-left: 1rem; margin: 1rem 0; color: var(--text-dim); }
+    .content table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    .content th, .content td { border: 1px solid var(--border); padding: 0.5rem 0.75rem; text-align: left; font-size: 0.875rem; }
+    .content th { background: var(--surface); }
+
+    /* Download */
+    .dl-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-dim); color: #fff; padding: 0.5rem 1.25rem; border-radius: 6px; font-size: 0.875rem; margin: 0.25rem 0.25rem 0.25rem 0; }
+    .dl-btn:hover { background: var(--accent); text-decoration: none; }
+
+    /* Footer */
+    footer { max-width: 960px; margin: 0 auto; padding: 2rem; border-top: 1px solid var(--border); text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+
+    /* Nav toggle (mobile) */
+    @media (max-width: 640px) {
+      nav .inner { gap: 1rem; }
+      .hero h1 { font-size: 1.75rem; }
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="inner">
+      <span class="brand">SD 视频生成教程</span>
+      <a href="basics.html">基础教程</a>
+      <a href="sop.html">实操 SOP</a>
+      <a href="tips.html">经验沉淀</a>
+      <a href="changelog.html">版本更新</a>
+      <a href="resources.html">推荐资源</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>SD 视频生成教程</h1>
+    <p>从零开始掌握 Stable Diffusion 视频生成。基础概念、完整工作流、参数调优、问题排查。</p>
+  </div>
+
+  <div class="cards">
+    <a href="basics.html" class="card">
+      <h3>基础教程</h3>
+      <p>SD 视频生成的核心概念、模型原理、工具介绍。</p>
+      <span class="tag">入门</span>
+    </a>
+    <a href="sop.html" class="card">
+      <h3>实操 SOP</h3>
+      <p>从提示词到成片的完整流程，每一步都有具体操作。</p>
+      <span class="tag">流程</span>
+    </a>
+    <a href="tips.html" class="card">
+      <h3>经验沉淀</h3>
+      <p>参数调优、踩坑记录、检索技巧、常见问题排查。</p>
+      <span class="tag">进阶</span>
+    </a>
+    <a href="changelog.html" class="card">
+      <h3>版本更新</h3>
+      <p>教程版本变更、新增内容、修复记录。</p>
+      <span class="tag">日志</span>
+    </a>
+    <a href="resources.html" class="card">
+      <h3>推荐资源</h3>
+      <p>工具、模型、预设文件下载。</p>
+      <span class="tag">下载</span>
+    </a>
+  </div>
+
+  <footer>SD 视频生成教程 · 内部共享</footer>
+</body>
+</html>
